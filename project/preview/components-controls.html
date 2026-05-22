@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Inter',sans-serif; background: white; padding: 16px; }
+.section { font-size: 10px; font-weight: 700; color: #9CA3AF; text-transform: uppercase; letter-spacing: .06em; margin-bottom: 8px; margin-top: 12px; }
+.section:first-child { margin-top: 0; }
+.row { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+
+/* Toggle */
+.toggle-wrap { display: flex; align-items: center; gap: 8px; }
+.track { width: 36px; height: 16px; border-radius: 9999px; position: relative; cursor: pointer; transition: background .15s; }
+.track-off { background: #E5E7EB; }
+.track-on { background: #114B6B; }
+.dot { width: 20px; height: 20px; border-radius: 50%; background: white; border: 1px solid #E5E7EB; box-shadow: 0 1px 3px rgba(0,0,0,0.1); position: absolute; top: -2px; transition: transform .15s; }
+.dot-off { transform: translateX(-2px); }
+.dot-on { transform: translateX(18px); }
+.toggle-label { font-size: 12px; font-weight: 600; }
+
+/* Checkbox */
+.cb-wrap { display: flex; align-items: center; gap: 8px; }
+.cb { width: 16px; height: 16px; border-radius: 4px; border: 1px solid #D1D5DB; display: flex; align-items: center; justify-content: center; flex-shrink: 0; cursor: pointer; }
+.cb-checked { background: #114B6B; border-color: #114B6B; }
+.cb-checked::after { content: '✓'; font-size: 10px; color: white; font-weight: 700; }
+.cb-label { font-size: 14px; color: #111827; }
+
+/* Tabs */
+.tabs { display: flex; border-bottom: 1px solid #E5E7EB; gap: 0; }
+.tab { padding: 9px 16px; font-size: 14px; color: #6B7280; border-bottom: 2px solid transparent; margin-bottom: -1px; cursor: pointer; transition: color .15s, border-color .15s; }
+.tab.active { color: #111827; font-weight: 500; border-bottom-color: #114B6B; }
+.tab:hover:not(.active) { color: #374151; }
+</style>
+</head><body>
+<div class="section">Toggle / Switch</div>
+<div class="row">
+  <div class="toggle-wrap">
+    <div class="track track-on"><div class="dot dot-on"></div></div>
+    <span class="toggle-label" style="color:#059669">Ativo</span>
+  </div>
+  <div class="toggle-wrap">
+    <div class="track track-off"><div class="dot dot-off"></div></div>
+    <span class="toggle-label" style="color:#6B7280">Inativo</span>
+  </div>
+  <div class="toggle-wrap" style="opacity:.5">
+    <div class="track track-off"><div class="dot dot-off"></div></div>
+    <span class="toggle-label" style="color:#9CA3AF">Desabilitado</span>
+  </div>
+</div>
+<div class="section">Checkbox</div>
+<div class="row">
+  <div class="cb-wrap"><div class="cb cb-checked"></div><span class="cb-label">Selecionado</span></div>
+  <div class="cb-wrap"><div class="cb"></div><span class="cb-label">Não selecionado</span></div>
+  <div class="cb-wrap" style="opacity:.5"><div class="cb"></div><span class="cb-label" style="color:#9CA3AF">Desabilitado</span></div>
+</div>
+<div class="section">Tabs</div>
+<div class="tabs">
+  <div class="tab active">Detalhes</div>
+  <div class="tab">Execuções</div>
+  <div class="tab">Configurações</div>
+  <div class="tab">Logs</div>
+</div>
+</body></html>

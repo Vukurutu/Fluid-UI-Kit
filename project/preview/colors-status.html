@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: var(--font-ui); background: white; padding: 16px; }
+.row { display: flex; gap: 8px; }
+.swatch { flex: 1; border-radius: 6px; overflow: hidden; }
+.chip { height: 52px; }
+.label { padding: 6px 8px; }
+.name { font-weight: 700; color: var(--gray-900); font-size: 11px; }
+.hex { color: var(--gray-500); font-size: 10px; }
+.section-label { font-size: 10px; font-weight: 700; color: var(--gray-400); text-transform: uppercase; letter-spacing: .08em; margin-bottom: 6px; margin-top: 10px; }
+.section-label:first-child { margin-top: 0; }
+.badge-row { display: flex; gap: 6px; margin-top: 10px; flex-wrap: wrap; align-items: center; }
+.badge { display: inline-flex; align-items: center; padding: 2px 10px; border-radius: 9999px; font-size: 12px; font-weight: 600; }
+</style>
+</head><body>
+<div class="section-label">Status & Alert</div>
+<div class="row">
+  <div class="swatch"><div class="chip" style="background:#059669"></div><div class="label"><div class="name">Success</div><div class="hex">#059669</div></div></div>
+  <div class="swatch"><div class="chip" style="background:#F97316"></div><div class="label"><div class="name">Warning</div><div class="hex">#F97316</div></div></div>
+  <div class="swatch"><div class="chip" style="background:#DC2626"></div><div class="label"><div class="name">Error</div><div class="hex">#DC2626</div></div></div>
+  <div class="swatch"><div class="chip" style="background:#E9E9E9"></div><div class="label"><div class="name">Disabled</div><div class="hex">#E9E9E9</div></div></div>
+</div>
+<div class="section-label">Status Badges</div>
+<div class="badge-row">
+  <span class="badge" style="background:rgba(5,150,105,0.1);color:#059669">Sucesso</span>
+  <span class="badge" style="background:rgba(249,115,22,0.1);color:#F97316">Processando</span>
+  <span class="badge" style="background:rgba(220,38,38,0.08);color:#DC2626">Falha</span>
+  <span class="badge" style="background:#F3F4F6;color:#9CA3AF">Inativo</span>
+  <span class="badge" style="background:#DCFCE7;color:#166534">Publicado</span>
+  <span class="badge" style="background:#E5E7EB;color:#4B5563">Rascunho</span>
+</div>
+</body></html>

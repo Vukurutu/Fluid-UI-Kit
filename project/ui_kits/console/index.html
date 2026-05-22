@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Fluid Console — UI Kit</title>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<style>
+@font-face {
+  font-family: 'Inter';
+  src: url('../../fonts/Inter-VariableFont_opsz_wght.ttf') format('truetype');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Inter';
+  src: url('../../fonts/Inter-Italic-VariableFont_opsz_wght.ttf') format('truetype');
+  font-weight: 100 900;
+  font-style: italic;
+  font-display: swap;
+}
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body { font-family: 'Inter', ui-sans-serif, system-ui, sans-serif; background: #F9FAFB; color: #111827; overflow: hidden; }
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: #D1D5DB; border-radius: 3px; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+
+<script type="text/babel" src="Shared.jsx"></script>
+<script type="text/babel" src="Sidebar.jsx"></script>
+<script type="text/babel" src="DashboardScreen.jsx"></script>
+<script type="text/babel" src="FluxosScreen.jsx"></script>
+<script type="text/babel" src="FlowkitsScreen.jsx"></script>
+<script type="text/babel" src="GruposScreen.jsx"></script>
+<script type="text/babel" src="UsuariosScreen.jsx"></script>
+
+<script type="text/babel">
+const SCREENS = {
+  dashboard:  () => <DashboardScreen />,
+  fluxos:     () => <FluxosScreen />,
+  flowkits:   () => <FlowkitsScreen />,
+  ativacoes:  () => <AtivacaoScreen />,
+  usuarios:   () => <UsuariosScreen />,
+  grupos:     () => <GruposScreen />,
+  config:     () => <ConfigScreen />,
+};
+
+// Stub screens
+function AtivacaoScreen() {
+  const rows = [
+    { flowkit: 'Omie Integration Suite', customer: 'Acme Corp',   status: 'active', statusLabel: 'Ativo',   flows: 8, since: '01/03/2026' },
+    { flowkit: 'Bling Ecommerce Kit',    customer: 'Beta Ltda',   status: 'active', statusLabel: 'Ativo',   flows: 5, since: '15/03/2026' },
+    { flowkit: 'NFe Fiscal Automation',  customer: 'Gama SA',     status: 'error',  statusLabel: 'Falha',   flows: 3, since: '20/02/2026' },
+    { flowkit: 'AWS Data Pipeline',      customer: 'Delta Inc',   status: 'active', statusLabel: 'Ativo',   flows: 12, since: '10/01/2026' },
+    { flowkit: 'Shopify Connector',      customer: 'Epsilon ME',  status: 'inactive', statusLabel: 'Inativo', flows: 4, since: '05/04/2026' },
+  ];
+  const cols = [
+    { key: 'flowkit',  label: 'Flowkit',  render: v => <span style={{fontWeight:500}}>{v}</span> },
+    { key: 'customer', label: 'Customer', tdStyle:{color:'#6B7280'} },
+    { key: 'status',   label: 'Status',   render: (v,row) => <Badge status={v} label={row.statusLabel} /> },
+    { key: 'flows',    label: 'Fluxos',   tdStyle:{fontWeight:500} },
+    { key: 'since',    label: 'Desde',    tdStyle:{color:'#6B7280'} },
+    { key: '_a', label: '', render: () => <Btn variant="ghost" size="sm">Desativar</Btn> },
+  ];
+  return (
+    <div>
+      <div style={{marginBottom:20}}>
+        <h1 style={{fontSize:20,fontWeight:700,color:'#111827'}}>Ativações</h1>
+        <p style={{fontSize:14,color:'#6B7280',marginTop:2}}>Flowkits ativados por customers</p>
+      </div>
+      <Table columns={cols} rows={rows} />
+    </div>
+  );
+}
+
+function ConfigScreen() {
+  return (
+    <div>
+      <h1 style={{fontSize:20,fontWeight:700,color:'#111827',marginBottom:20}}>Configurações</h1>
+      <div style={{display:'grid',gridTemplateColumns:'200px 1fr',gap:24}}>
+        <div style={{display:'flex',flexDirection:'column',gap:2}}>
+          {['Workspace','Segurança','API Keys','Notificações','Billing'].map(item => (
+            <div key={item} style={{padding:'8px 12px',borderRadius:6,fontSize:14,cursor:'pointer',color: item==='Workspace'?'#114B6B':'#374151', background: item==='Workspace'?'rgba(17,75,107,0.08)':'transparent',fontWeight:item==='Workspace'?500:400}}>
+              {item}
+            </div>
+          ))}
+        </div>
+        <Card>
+          <div style={{fontSize:16,fontWeight:600,marginBottom:16,paddingBottom:16,borderBottom:'1px solid #E5E7EB'}}>Informações do Workspace</div>
+          <div style={{display:'flex',flexDirection:'column',gap:14}}>
+            {[['Nome do Workspace','Default'],['Identificador','default'],['Plano','Business']].map(([label,val]) => (
+              <div key={label} style={{display:'flex',flexDirection:'column',gap:4}}>
+                <label style={{fontSize:12,fontWeight:500,color:'#4B5563'}}>{label}</label>
+                <input defaultValue={val} style={{height:38,padding:'0 12px',border:'1px solid #D1D5DB',borderRadius:6,fontSize:14,fontFamily:'Inter,sans-serif',outline:'none',color:'#1F2937'}} />
+              </div>
+            ))}
+            <div><Btn variant="primary">Salvar alterações</Btn></div>
+          </div>
+        </Card>
+      </div>
+    </div>
+  );
+}
+
+// ── TopBar ────────────────────────────────────────────────────────
+function TopBar({ screen }) {
+  const labels = { dashboard:'Dashboard',fluxos:'Fluxos',flowkits:'Flowkits',ativacoes:'Ativações',usuarios:'Usuários',grupos:'Grupos',config:'Configurações' };
+  return (
+    <div style={{
+      height: 48, background: 'white', borderBottom: '1px solid #E5E7EB',
+      display: 'flex', alignItems: 'center', justifyContent: 'space-between',
+      padding: '0 24px', flexShrink: 0, position: 'sticky', top: 0, zIndex: 10,
+    }}>
+      <div style={{display:'flex',alignItems:'center',gap:8}}>
+        <span style={{fontSize:13,color:'#9CA3AF'}}>fluid.</span>
+        <span style={{fontSize:13,color:'#D1D5DB'}}>/</span>
+        <span style={{fontSize:13,fontWeight:500,color:'#374151'}}>{labels[screen]||screen}</span>
+      </div>
+      <div style={{display:'flex',alignItems:'center',gap:12}}>
+        <div style={{width:8,height:8,borderRadius:'50%',background:'#059669'}}></div>
+        <span style={{fontSize:12,color:'#6B7280'}}>Todos os sistemas operacionais</span>
+        <div style={{width:1,height:20,background:'#E5E7EB'}}></div>
+        <div style={{width:28,height:28,borderRadius:'50%',background:'#F1F5F9',display:'flex',alignItems:'center',justifyContent:'center',fontSize:11,fontWeight:700,color:'#334155',cursor:'pointer'}}>AC</div>
+      </div>
+    </div>
+  );
+}
+
+// ── App ───────────────────────────────────────────────────────────
+function App() {
+  const saved = localStorage.getItem('fluid-ds-screen') || 'dashboard';
+  const [screen, setScreen] = React.useState(saved);
+
+  const navigate = (s) => {
+    setScreen(s);
+    localStorage.setItem('fluid-ds-screen', s);
+  };
+
+  const ScreenComponent = SCREENS[screen] || SCREENS.dashboard;
+
+  return (
+    <div style={{ display: 'flex', height: '100vh', overflow: 'hidden' }}>
+      <Sidebar activeScreen={screen} onNavigate={navigate} />
+      <div style={{ flex: 1, display: 'flex', flexDirection: 'column', marginLeft: 220, overflow: 'hidden' }}>
+        <TopBar screen={screen} />
+        <main style={{ flex: 1, overflowY: 'auto', padding: 24 }}>
+          <ScreenComponent />
+        </main>
+      </div>
+    </div>
+  );
+}
+
+const root = ReactDOM.createRoot(document.getElementById('root'));
+root.render(<App />);
+</script>
+</body>
+</html>

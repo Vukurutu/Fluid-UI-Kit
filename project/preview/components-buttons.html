@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face {
+  font-family: 'Inter';
+  src: url('../fonts/Inter-VariableFont_opsz_wght.ttf') format('truetype');
+  font-weight: 100 900; font-style: normal; font-display: swap;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Inter', sans-serif; background: white; padding: 16px; }
+.row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-bottom: 10px; }
+.label { font-size: 10px; font-weight: 700; color: #9CA3AF; text-transform: uppercase; letter-spacing: .06em; margin-bottom: 6px; }
+button { height: 38px; padding: 0 16px; border-radius: 6px; font-family: 'Inter',sans-serif; font-size: 14px; font-weight: 500; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; transition: background 0.15s; }
+.btn-primary  { background: #114B6B; color: white; border: none; }
+.btn-primary:hover { background: #1D83B9; }
+.btn-outline  { background: transparent; border: 1px solid #E5E7EB; color: #1F2937; }
+.btn-outline:hover { background: #F9FAFB; }
+.btn-ghost    { background: transparent; color: #114B6B; border: none; }
+.btn-ghost:hover { background: rgba(17,75,107,0.08); }
+.btn-danger   { background: #DC2626; color: white; border: none; }
+.btn-danger:hover { opacity: .9; }
+.btn-disabled { background: #114B6B; color: white; border: none; opacity: 0.5; cursor: not-allowed; }
+.btn-sm { height: 32px; padding: 0 12px; font-size: 12px; }
+.sep { width: 1px; height: 24px; background: #E5E7EB; }
+</style>
+</head><body>
+<div class="label">Variantes principais</div>
+<div class="row">
+  <button class="btn-primary">Salvar alterações</button>
+  <button class="btn-outline">Cancelar</button>
+  <button class="btn-ghost">Ver detalhes</button>
+  <div class="sep"></div>
+  <button class="btn-danger">Excluir</button>
+  <button class="btn-disabled" disabled>Carregando…</button>
+</div>
+<div class="label">Tamanho pequeno (32px)</div>
+<div class="row">
+  <button class="btn-primary btn-sm">Salvar</button>
+  <button class="btn-outline btn-sm">Cancelar</button>
+  <button class="btn-ghost btn-sm">Ver mais</button>
+  <button class="btn-danger btn-sm">Excluir</button>
+</div>
+<div style="margin-top:10px;padding:8px 10px;background:#F9FAFB;border-radius:6px;border:1px solid #F3F4F6">
+  <span style="font-size:11px;color:#6B7280"><strong style="color:#374151">Hierarquia:</strong> Primary (azul) = ação confirmada · Outline = cancelar/secundário · Ghost = ação terciária/link · Danger = destrutivo (excluir, desativar)</span>
+</div>
+</body></html>

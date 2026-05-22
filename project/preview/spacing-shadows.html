@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face {
+  font-family: 'Inter';
+  src: url('../fonts/Inter-VariableFont_opsz_wght.ttf') format('truetype');
+  font-weight: 100 900; font-style: normal; font-display: swap;
+}
+@import url('https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400&display=swap');
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Inter', sans-serif; background: #F9FAFB; padding: 16px; display: flex; flex-wrap: wrap; gap: 12px; }
+.item { display: flex; flex-direction: column; gap: 8px; }
+.label { font-size: 10px; font-weight: 700; color: #9CA3AF; text-transform: uppercase; letter-spacing: .06em; }
+.class { font-family: 'Roboto Mono', monospace; font-size: 11px; font-weight: 600; color: #114B6B; }
+.val { font-family: 'Roboto Mono', monospace; font-size: 9px; color: #9CA3AF; max-width: 160px; line-height: 1.5; }
+.demo { background: white; border-radius: 6px; padding: 10px 16px; font-size: 12px; color: #374151; font-weight: 500; white-space: nowrap; }
+.usage { font-size: 11px; color: #6B7280; margin-top: 2px; }
+</style>
+</head><body>
+
+<div class="item">
+  <div class="label">Sem sombra</div>
+  <div class="demo" style="box-shadow:none;border:1px solid #E5E7EB">Tabelas, sidebar</div>
+  <div class="class">shadow-none</div>
+  <div class="val">none</div>
+</div>
+
+<div class="item">
+  <div class="label">shadow-sm</div>
+  <div class="demo" style="box-shadow:0 1px 2px 0 rgb(0 0 0/0.05)">Inputs, dropdowns</div>
+  <div class="class">shadow-sm</div>
+  <div class="val">0 1px 2px 0 rgb(0 0 0 / 0.05)</div>
+</div>
+
+<div class="item">
+  <div class="label">shadow <span style="color:#E26C09">★ cards</span></div>
+  <div class="demo" style="box-shadow:0 1px 3px 0 rgb(0 0 0/0.1),0 1px 2px -1px rgb(0 0 0/0.1)">Cards, botões</div>
+  <div class="class">shadow</div>
+  <div class="val">0 1px 3px 0 rgb(0 0 0/0.1),<br/>0 1px 2px -1px rgb(0 0 0/0.1)</div>
+</div>
+
+<div class="item">
+  <div class="label">shadow-md</div>
+  <div class="demo" style="box-shadow:0 4px 6px -1px rgb(0 0 0/0.1),0 2px 4px -2px rgb(0 0 0/0.1)">Popovers, tooltips</div>
+  <div class="class">shadow-md</div>
+  <div class="val">0 4px 6px -1px rgb(0 0 0/0.1),<br/>0 2px 4px -2px rgb(0 0 0/0.1)</div>
+</div>
+
+<div class="item">
+  <div class="label">shadow-lg</div>
+  <div class="demo" style="box-shadow:0 10px 15px -3px rgb(0 0 0/0.1),0 4px 6px -4px rgb(0 0 0/0.1)">Drawers, sidepanels</div>
+  <div class="class">shadow-lg</div>
+  <div class="val">0 10px 15px -3px rgb(0 0 0/0.1),<br/>0 4px 6px -4px rgb(0 0 0/0.1)</div>
+</div>
+
+<div class="item">
+  <div class="label">shadow-2xl <span style="color:#E26C09">★ modais</span></div>
+  <div class="demo" style="box-shadow:0 25px 50px -12px rgb(0 0 0/0.25)">Modais, dialogs</div>
+  <div class="class">shadow-2xl</div>
+  <div class="val">0 25px 50px -12px rgb(0 0 0/0.25)</div>
+</div>
+
+</body></html>

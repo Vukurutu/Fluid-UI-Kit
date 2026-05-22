@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: var(--font-ui); background: white; padding: 16px; }
+.row { display: flex; gap: 8px; align-items: stretch; }
+.swatch { flex: 1; border-radius: 6px; overflow: hidden; }
+.chip { height: 52px; }
+.label { padding: 6px 8px; font-size: 10px; font-weight: 600; color: var(--gray-600); line-height: 1.3; }
+.name { font-weight: 700; color: var(--gray-900); font-size: 11px; }
+.hex { color: var(--gray-500); font-size: 10px; }
+.section-label { font-size: 10px; font-weight: 700; color: var(--gray-400); text-transform: uppercase; letter-spacing: .08em; margin-bottom: 6px; margin-top: 10px; }
+.section-label:first-child { margin-top: 0; }
+</style>
+</head><body>
+<div class="section-label">Primary — Teal Steel</div>
+<div class="row">
+  <div class="swatch"><div class="chip" style="background:#0b3349"></div><div class="label"><div class="name">Dark</div><div class="hex">#0b3349</div></div></div>
+  <div class="swatch"><div class="chip" style="background:#114B6B"></div><div class="label"><div class="name">Base ★</div><div class="hex">#114B6B</div></div></div>
+  <div class="swatch"><div class="chip" style="background:#1a6e9e"></div><div class="label"><div class="name">Light</div><div class="hex">#1a6e9e</div></div></div>
+  <div class="swatch"><div class="chip" style="background:#cfdde8"></div><div class="label"><div class="name">Tint 20%</div><div class="hex">#cfdde8</div></div></div>
+  <div class="swatch"><div class="chip" style="background:#e7eef4"></div><div class="label"><div class="name">Tint 10%</div><div class="hex">#e7eef4</div></div></div>
+</div>
+<div class="section-label">Secondary — Orange CTA</div>
+<div class="row">
+  <div class="swatch"><div class="chip" style="background:#b85507"></div><div class="label"><div class="name">Dark</div><div class="hex">#b85507</div></div></div>
+  <div class="swatch"><div class="chip" style="background:#E26C09"></div><div class="label"><div class="name">Base</div><div class="hex">#E26C09</div></div></div>
+  <div class="swatch"><div class="chip" style="background:#f5a05c"></div><div class="label"><div class="name">Light</div><div class="hex">#f5a05c</div></div></div>
+  <div class="swatch"><div class="chip" style="background:#fdecd8"></div><div class="label"><div class="name">Tint</div><div class="hex">#fdecd8</div></div></div>
+</div>
+</body></html>

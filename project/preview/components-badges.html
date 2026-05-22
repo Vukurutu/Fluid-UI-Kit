@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: var(--font-ui); background: white; padding: 16px; }
+.section { font-size: 10px; font-weight: 700; color: #9CA3AF; text-transform: uppercase; letter-spacing: .06em; margin-bottom: 6px; margin-top: 12px; }
+.section:first-child { margin-top: 0; }
+.badges { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+.badge { display: inline-flex; align-items: center; padding: 2px 10px; border-radius: 9999px; font-size: 12px; font-weight: 600; }
+</style>
+</head><body>
+<div class="section">Status Badges</div>
+<div class="badges">
+  <span class="badge" style="background:rgba(5,150,105,0.1);color:#059669">Sucesso</span>
+  <span class="badge" style="background:rgba(249,115,22,0.1);color:#F97316">Processando</span>
+  <span class="badge" style="background:rgba(220,38,38,0.08);color:#DC2626">Falha</span>
+  <span class="badge" style="background:#F3F4F6;color:#9CA3AF">Inativo</span>
+  <span class="badge" style="background:#DCFCE7;color:#166534">Publicado</span>
+  <span class="badge" style="background:#E5E7EB;color:#4B5563">Rascunho</span>
+  <span class="badge" style="background:#FFEDD5;color:#F97316">Modificado</span>
+</div>
+<div class="section">Chip Variants</div>
+<div class="badges">
+  <span class="badge" style="background:#DCFCE7;color:#166534">green</span>
+  <span class="badge" style="background:#FEF2F2;color:#DC2626">red</span>
+  <span class="badge" style="background:#DBEAFE;color:#1E40AF">blue</span>
+  <span class="badge" style="background:rgba(17,75,107,0.2);color:#114B6B">dark-blue</span>
+  <span class="badge" style="background:#FFEDD5;color:#F97316">orange</span>
+  <span class="badge" style="background:#E5E7EB;color:#4B5563">default</span>
+  <span class="badge" style="background:#E5E7EB;color:#6B7280">gray</span>
+  <span class="badge" style="background:#BFDBFE;color:#3B82F6">light-blue</span>
+  <span class="badge" style="background:#114B6B;color:white">primary</span>
+</div>
+</body></html>

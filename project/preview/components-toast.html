@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face { font-family: 'Inter'; src: url('../fonts/Inter-VariableFont_opsz_wght.ttf') format('truetype'); font-weight: 100 900; font-style: normal; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Inter', sans-serif; background: #F3F4F6; padding: 16px; display: flex; flex-direction: column; gap: 16px; }
+.section-label { font-size: 10px; font-weight: 700; color: #9CA3AF; text-transform: uppercase; letter-spacing: .06em; margin-bottom: 4px; }
+.toasts { display: flex; flex-direction: column; gap: 8px; }
+
+/* Light mode toast */
+.toast {
+  display: flex; align-items: center; gap: 10px;
+  background: white; border: 1px solid #E5E7EB; border-radius: 6px;
+  padding: 10px 14px; font-size: 14px; color: #111827;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+}
+.toast-icon {
+  width: 22px; height: 22px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+}
+.toast span { flex: 1; }
+.toast-close { color: #9CA3AF; font-size: 14px; cursor: pointer; flex-shrink: 0; line-height: 1; }
+.toast-close:hover { color: #6B7280; }
+
+/* Dark mode toast */
+.toast-dark {
+  display: flex; align-items: center; gap: 10px;
+  border-radius: 6px; padding: 10px 14px; font-size: 14px; color: white;
+}
+.toast-dark span { flex: 1; }
+.toast-dark-close { color: rgba(255,255,255,0.7); font-size: 14px; cursor: pointer; flex-shrink: 0; }
+</style>
+</head><body>
+
+<div>
+  <div class="section-label">Modo Light</div>
+  <div class="toasts">
+    <!-- Success -->
+    <div class="toast">
+      <div class="toast-icon" style="background:#059669;color:white">
+        <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <span>Ação concluída com sucesso.</span>
+      <span class="toast-close">✕</span>
+    </div>
+    <!-- Error -->
+    <div class="toast">
+      <div class="toast-icon" style="background:#DC2626;color:white">
+        <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M6 18L18 6M6 6l12 12" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <span>Ocorreu um erro.</span>
+      <span class="toast-close">✕</span>
+    </div>
+    <!-- Alert -->
+    <div class="toast">
+      <div class="toast-icon" style="background:#F59E0B;color:white">
+        <svg width="13" height="13" fill="currentColor" viewBox="0 0 256 256"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm-8,56a8,8,0,0,1,16,0v56a8,8,0,0,1-16,0Zm8,104a12,12,0,1,1,12-12A12,12,0,0,1,128,184Z"/></svg>
+      </div>
+      <span>Ocorreu um alerta.</span>
+      <span class="toast-close">✕</span>
+    </div>
+    <!-- Info -->
+    <div class="toast">
+      <div class="toast-icon" style="background:#3B82F6;color:white">
+        <svg width="13" height="13" fill="currentColor" viewBox="0 0 256 256"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm-4,48a12,12,0,1,1-12,12A12,12,0,0,1,124,72Zm12,112H120a8,8,0,0,1,0-16h4V128h-4a8,8,0,0,1,0-16h8a8,8,0,0,1,8,8v48h4a8,8,0,0,1,0,16Z"/></svg>
+      </div>
+      <span>Informação</span>
+      <span class="toast-close">✕</span>
+    </div>
+  </div>
+</div>
+
+<div>
+  <div class="section-label">Modo Dark</div>
+  <div class="toasts">
+    <div class="toast-dark" style="background:#059669">
+      <div class="toast-icon" style="background:rgba(0,0,0,0.15);color:white;width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0">
+        <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <span>Ação concluída com sucesso.</span>
+      <span class="toast-dark-close">✕</span>
+    </div>
+    <div class="toast-dark" style="background:#DC2626">
+      <div style="width:22px;height:22px;border-radius:50%;background:rgba(0,0,0,0.15);color:white;display:flex;align-items:center;justify-content:center;flex-shrink:0">
+        <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M6 18L18 6M6 6l12 12" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <span>Ocorreu um erro.</span>
+      <span class="toast-dark-close">✕</span>
+    </div>
+    <div class="toast-dark" style="background:#F59E0B">
+      <div style="width:22px;height:22px;border-radius:50%;background:rgba(0,0,0,0.15);color:white;display:flex;align-items:center;justify-content:center;flex-shrink:0">
+        <svg width="13" height="13" fill="currentColor" viewBox="0 0 256 256"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm-8,56a8,8,0,0,1,16,0v56a8,8,0,0,1-16,0Zm8,104a12,12,0,1,1,12-12A12,12,0,0,1,128,184Z"/></svg>
+      </div>
+      <span>Ocorreu um alerta.</span>
+      <span class="toast-dark-close">✕</span>
+    </div>
+    <div class="toast-dark" style="background:#3B82F6">
+      <div style="width:22px;height:22px;border-radius:50%;background:rgba(0,0,0,0.15);color:white;display:flex;align-items:center;justify-content:center;flex-shrink:0">
+        <svg width="13" height="13" fill="currentColor" viewBox="0 0 256 256"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm-4,48a12,12,0,1,1-12,12A12,12,0,0,1,124,72Zm12,112H120a8,8,0,0,1,0-16h4V128h-4a8,8,0,0,1,0-16h8a8,8,0,0,1,8,8v48h4a8,8,0,0,1,0,16Z"/></svg>
+      </div>
+      <span>Informação</span>
+      <span class="toast-dark-close">✕</span>
+    </div>
+  </div>
+</div>
+
+</body></html>
